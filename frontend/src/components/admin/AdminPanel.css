@@ -1,0 +1,178 @@
+/* AdminPanel.css */
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #243447;
+  color: white;
+  padding: 10px 20px;
+  flex-shrink: 0;
+}
+
+.logo-title-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 50px;
+  width: 50px; /* Make sure width and height are equal */
+  margin-right: 15px;
+  border-radius: 50%; /* Make it a perfect circle */
+  object-fit: cover;
+}
+
+.logo-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.logout-button {
+  background-color: #d9534f;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #c9302c;
+}
+
+.admin-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 70px); /* Adjust according to header height */
+}
+
+.admin-nav {
+  width: 220px;
+  background-color: #ffffff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 10px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+  overflow-y: auto;
+}
+
+.nav-button {
+  background: none;
+  border: none;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  color: #333;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.nav-button:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.nav-button.active {
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+}
+
+/* Responsive adjustments for AdminPanel */
+
+/* Tablets (max-width: 991px) */
+@media screen and (max-width: 991px) {
+  .admin-body {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .admin-nav {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 10px 5px;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  .nav-button {
+    flex: 1 0 auto;
+    margin: 0 5px;
+    padding: 10px 8px;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .admin-content {
+    padding: 15px;
+    height: auto;
+  }
+}
+
+/* Mobile phones (max-width: 576px) */
+@media screen and (max-width: 576px) {
+  .admin-nav {
+    gap: 6px;
+    padding: 8px 5px;
+  }
+
+  .nav-button {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .logo-image {
+    height: 40px;
+    width: 40px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px;
+  }
+
+  .logout-button {
+    width: 100%;
+    max-width: 200px;
+  }
+}
