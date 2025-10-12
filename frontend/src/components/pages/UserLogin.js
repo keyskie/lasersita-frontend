@@ -51,7 +51,7 @@ const UserLogin = ({ onLoginSuccess, onSwitchToAdmin }) => {
       );
 
     try {
-      const res = await axios.post('http://localhost:3001/api/user/signup', {
+      const res = await axios.post('https://lasersitacasita-backend-production.up.railway.app/api/user/signup', {
         username,
         password,
         consent,
@@ -76,7 +76,7 @@ const UserLogin = ({ onLoginSuccess, onSwitchToAdmin }) => {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:3001/api/user/login', {
+      const res = await axios.post('https://lasersitacasita-backend-production.up.railway.app/api/user/login', {
         username,
         password,
       });

@@ -9,7 +9,7 @@ const UsersAdmin = () => {
   const usersPerPage = 5;
 
   const fetchUsers = () => {
-    fetch('http://localhost:3001/api/admin/users')
+    fetch('https://lasersitacasita-backend-production.up.railway.app/api/admin/users')
       .then((res) => res.json())
       .then((data) => setUsers(data))
       .catch((err) => console.error('Error fetching users:', err));
@@ -21,7 +21,7 @@ const UsersAdmin = () => {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this user?')) return;
-    await fetch(`http://localhost:3001/api/admin/users/${id}`, {
+    await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/admin/users/${id}`, {
       method: 'DELETE',
     });
     fetchUsers();

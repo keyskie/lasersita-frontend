@@ -8,7 +8,7 @@ const RoomServiceAdmin = () => {
   const itemsPerPage = 10;
 
   const fetchOrders = () => {
-    fetch('http://localhost:3001/api/room_service_orders')
+    fetch('https://lasersitacasita-backend-production.up.railway.app/api/room_service_orders')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -31,7 +31,7 @@ const RoomServiceAdmin = () => {
     const confirmDelete = window.confirm('Are you sure you want to delete this entire order?');
     if (!confirmDelete) return;
 
-    fetch(`http://localhost:3001/api/room_service_orders/${orderId}`, { method: 'DELETE' })
+    fetch(`https://lasersitacasita-backend-production.up.railway.app/api/room_service_orders/${orderId}`, { method: 'DELETE' })
       .then((res) => {
         if (!res.ok) throw new Error('Failed to delete');
         return res.json();
@@ -47,7 +47,7 @@ const RoomServiceAdmin = () => {
 
   const handleUpdate = async (order) => {
     try {
-      const response = await fetch(`http://localhost:3001/api/room_service_orders/${order.order_id}`, {
+      const response = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/room_service_orders/${order.order_id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

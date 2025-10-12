@@ -21,7 +21,7 @@ function WaterSpaBooking({ service, onBack }) {
   const [imageSrc, setImageSrc] = useState('');
   const [showPaymentDropdown, setShowPaymentDropdown] = useState(false);
 
-  const UPLOADS_URL = 'http://localhost:3001/uploads';
+  const UPLOADS_URL = 'https://lasersitacasita-backend-production.up.railway.app/uploads';
   const defaultImage = `${UPLOADS_URL}/default-spa.jpg`;
 
   const paymentOptions = [

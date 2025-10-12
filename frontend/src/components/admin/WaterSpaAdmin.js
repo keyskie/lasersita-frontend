@@ -21,7 +21,7 @@ function WaterSpaAdmin() {
 
   const fetchServices = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/waterspa');
+      const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/waterspa');
       const data = await res.json();
       setServices(data);
       setFilteredServices(data);
@@ -67,8 +67,8 @@ function WaterSpaAdmin() {
 
     const method = editing ? 'PUT' : 'POST';
     const url = editing
-      ? `http://localhost:3001/api/waterspa/${form.id}`
-      : 'http://localhost:3001/api/waterspa';
+      ? `https://lasersitacasita-backend-production.up.railway.app/api/waterspa/${form.id}`
+      : 'https://lasersitacasita-backend-production.up.railway.app/api/waterspa';
 
     const formData = new FormData();
     formData.append('service_name', form.service_name);
@@ -119,7 +119,7 @@ function WaterSpaAdmin() {
     if (!window.confirm('Are you sure you want to delete this service?')) return;
 
     try {
-      const res = await fetch(`http://localhost:3001/api/waterspa/${id}`, {
+      const res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/waterspa/${id}`, {
         method: 'DELETE'
       });
 
@@ -190,7 +190,7 @@ function WaterSpaAdmin() {
                 <td>
                   <img
                     src={service.image_url 
-                      ? `http://localhost:3001/uploads/${service.image_url}`
+                      ? `https://lasersitacasita-backend-production.up.railway.app/uploads/${service.image_url}`
                       : 'https://via.placeholder.com/100x80'}
                     alt={service.service_name}
                     width="100"

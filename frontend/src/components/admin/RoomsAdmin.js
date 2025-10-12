@@ -33,7 +33,7 @@ const RoomsAdmin = () => {
 
   const fetchRooms = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/rooms');
+      const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/rooms');
       const data = await res.json();
       setRooms(data);
       setLoading(false);
@@ -84,7 +84,7 @@ const RoomsAdmin = () => {
     form.images.forEach((img) => formData.append('images', img));
 
     try {
-      const res = await fetch('http://localhost:3001/api/rooms', {
+      const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/rooms', {
         method: 'POST',
         body: formData,
       });
@@ -106,7 +106,7 @@ const RoomsAdmin = () => {
     if (!window.confirm('Are you sure you want to delete this room?')) return;
 
     try {
-      const res = await fetch(`http://localhost:3001/api/rooms/${id}`, {
+      const res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/rooms/${id}`, {
         method: 'DELETE',
       });
       if (res.ok) {
@@ -174,7 +174,7 @@ const RoomsAdmin = () => {
     form.images.forEach((img) => formData.append('images', img));
 
     try {
-      const res = await fetch(`http://localhost:3001/api/rooms/${editingRoomId}`, {
+      const res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/rooms/${editingRoomId}`, {
         method: 'PUT',
         body: formData,
       });

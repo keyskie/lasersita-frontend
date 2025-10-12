@@ -94,7 +94,7 @@ const Payment = ({ bookingData, onBack, onPaymentSuccess }) => {
       );
       if (proofFile) formData.append('proofOfPayment', proofFile);
 
-      const response = await axios.post('http://localhost:3001/api/payments', formData, {
+      const response = await axios.post('https://lasersitacasita-backend-production.up.railway.app/api/payments', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
 

@@ -8,7 +8,7 @@ function WaterSpa() {
   const [selectedService, setSelectedService] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/waterspa')
+    fetch('https://lasersitacasita-backend-production.up.railway.app/api/waterspa')
       .then((res) => res.json())
       .then((data) => setSpaServices(data))
       .catch((err) => console.error('Error fetching spa services:', err));
@@ -21,17 +21,17 @@ function WaterSpa() {
       if (Array.isArray(parsed) && parsed.length > 0) {
         return parsed[0].startsWith('http')
           ? parsed[0]
-          : `http://localhost:3001/uploads/${parsed[0]}`;
+          : `https://lasersitacasita-backend-production.up.railway.app/uploads/${parsed[0]}`;
       } else if (typeof parsed === 'string') {
         return parsed.startsWith('http')
           ? parsed
-          : `http://localhost:3001/uploads/${parsed}`;
+          : `https://lasersitacasita-backend-production.up.railway.app/uploads/${parsed}`;
       }
     } catch {
       if (typeof field === 'string') {
         return field.startsWith('http')
           ? field
-          : `http://localhost:3001/uploads/${field}`;
+          : `https://lasersitacasita-backend-production.up.railway.app/uploads/${field}`;
       }
     }
     return '/images/default-spa.jpg';

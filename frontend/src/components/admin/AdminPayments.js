@@ -10,7 +10,7 @@ const AdminPayments = () => {
   const fetchPayments = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:3001/api/payments');
+      const res = await axios.get('https://lasersitacasita-backend-production.up.railway.app/api/payments');
       setPayments(res.data);
     } catch (err) {
       console.error('Error fetching payments:', err);
@@ -22,7 +22,7 @@ const AdminPayments = () => {
   // Update payment status (Approve / Reject)
   const updateStatus = async (id, status) => {
     try {
-      await axios.patch(`http://localhost:3001/api/payments/${id}`, { status });
+      await axios.patch(`https://lasersitacasita-backend-production.up.railway.app/api/payments/${id}`, { status });
       alert(`Payment marked as ${status}`);
       fetchPayments(); // refresh list
     } catch (err) {
@@ -71,7 +71,7 @@ const AdminPayments = () => {
                 <td>
                   {p.proofUrl ? (
                     <a
-                      href={`http://localhost:3001${p.proofUrl}`}
+                      href={`https://lasersitacasita-backend-production.up.railway.app${p.proofUrl}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

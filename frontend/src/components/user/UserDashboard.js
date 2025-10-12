@@ -33,7 +33,7 @@ function UserDashboard({ onLogout }) {
     setLoadingBookings(true);
     setErrorBookings(null);
 
-    fetch(`http://localhost:3001/api/bookings/history?email=${encodeURIComponent(userEmail)}`)
+    fetch(`https://lasersitacasita-backend-production.up.railway.app/api/bookings/history?email=${encodeURIComponent(userEmail)}`)
       .then((res) => {
         if (!res.ok) throw new Error(`Server responded with ${res.status}`);
         return res.json();

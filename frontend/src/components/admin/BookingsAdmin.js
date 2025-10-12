@@ -17,7 +17,7 @@ const BookingsAdmin = () => {
 
   const fetchBookings = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/bookings');
+      const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/bookings');
       const data = await res.json();
       setBookings(data);
       setLoading(false);
@@ -36,7 +36,7 @@ const BookingsAdmin = () => {
     if (!window.confirm('Are you sure you want to delete this booking?')) return;
 
     try {
-      const res = await fetch(`http://localhost:3001/api/bookings/${id}`, {
+      const res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/bookings/${id}`, {
         method: 'DELETE',
       });
 
@@ -56,7 +56,7 @@ const BookingsAdmin = () => {
   // Update booking status handler
   const updateBookingStatus = async (id, newStatus) => {
     try {
-      const res = await fetch(`http://localhost:3001/api/bookings/${id}/status`, {
+      const res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/bookings/${id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),

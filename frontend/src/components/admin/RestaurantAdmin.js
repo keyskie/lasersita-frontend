@@ -23,7 +23,7 @@ const RestaurantAdmin = () => {
   // Fetch all dishes
   const fetchDishes = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/restaurantadmin');
+      const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/restaurantadmin');
       const data = await res.json();
       setDishes(data);
       setLoading(false);
@@ -87,12 +87,12 @@ const RestaurantAdmin = () => {
     try {
       let res;
       if (editId) {
-        res = await fetch(`http://localhost:3001/api/restaurantadmin/${editId}`, {
+        res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/restaurantadmin/${editId}`, {
           method: 'PUT',
           body: formData,
         });
       } else {
-        res = await fetch('http://localhost:3001/api/restaurantadmin', {
+        res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/restaurantadmin', {
           method: 'POST',
           body: formData,
         });
@@ -116,7 +116,7 @@ const RestaurantAdmin = () => {
     if (!window.confirm('Are you sure you want to delete this dish?')) return;
 
     try {
-      const res = await fetch(`http://localhost:3001/api/restaurantadmin/${id}`, {
+      const res = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/restaurantadmin/${id}`, {
         method: 'DELETE',
       });
       if (res.ok) {
@@ -144,7 +144,7 @@ const RestaurantAdmin = () => {
       imagePreview: dish.image_urls
         ? (dish.image_urls.startsWith('http')
             ? dish.image_urls
-            : `http://localhost:3001/uploads/${dish.image_urls}`)
+            : `https://lasersitacasita-backend-production.up.railway.app/uploads/${dish.image_urls}`)
         : '',
       category: dish.category || '',
     });
@@ -222,7 +222,7 @@ const RestaurantAdmin = () => {
                           src={
                             dish.image_urls.startsWith('http')
                               ? dish.image_urls
-                              : `http://localhost:3001/uploads/${dish.image_urls}`
+                              : `https://lasersitacasita-backend-production.up.railway.app/uploads/${dish.image_urls}`
                           }
                           alt={dish.dish_name}
                           style={{ width: '80px', height: '60px', objectFit: 'cover' }}

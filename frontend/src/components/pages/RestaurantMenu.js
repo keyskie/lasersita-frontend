@@ -21,7 +21,7 @@ const RestaurantMenu = ({ onProceedToPayment }) => {
   useEffect(() => {
     const fetchMenuItems = async () => {
       try {
-        const res = await fetch('http://localhost:3001/api/restaurantadmin');
+        const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/restaurantadmin');
         const data = await res.json();
         setMenuItems(data);
       } catch (error) {
@@ -115,7 +115,7 @@ const RestaurantMenu = ({ onProceedToPayment }) => {
     };
 
     try {
-      const res = await fetch('http://localhost:3001/api/orders', {
+      const res = await fetch('https://lasersitacasita-backend-production.up.railway.app/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderPayload),
@@ -145,7 +145,7 @@ const RestaurantMenu = ({ onProceedToPayment }) => {
     if (!imagePath) return null;
     return imagePath.startsWith("http")
       ? imagePath
-      : `http://localhost:3001${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+      : `https://lasersitacasita-backend-production.up.railway.app${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
   };
 
   return (

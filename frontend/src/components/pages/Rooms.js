@@ -14,7 +14,7 @@ function Rooms() {
   }, []);
 
   const fetchRooms = () => {
-    fetch('http://localhost:3001/api/rooms')
+    fetch('https://lasersitacasita-backend-production.up.railway.app/api/rooms')
       .then(res => res.json())
       .then(data => {
         setRooms(data);

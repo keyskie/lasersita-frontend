@@ -108,7 +108,7 @@ const Booking = ({ selectedItem, bookingType, onBack }) => {
       setLoading(true);
 
       // POST booking
-      const response = await axios.post('http://localhost:3001/api/bookings', {
+      const response = await axios.post('https://lasersitacasita-backend-production.up.railway.app/api/bookings', {
         ...form,
         roomId: form.roomId || null,
         userId: form.userId || null,

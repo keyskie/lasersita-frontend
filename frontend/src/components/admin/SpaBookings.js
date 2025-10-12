@@ -9,7 +9,7 @@ const SpaBookings = () => {
   const itemsPerPage = 10; // number of bookings per page
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/waterspa-bookings')
+    fetch('https://lasersitacasita-backend-production.up.railway.app/api/waterspa-bookings')
       .then((res) => res.json())
       .then((data) => {
         console.log("Spa bookings data received:", data);
@@ -26,7 +26,7 @@ const SpaBookings = () => {
     if (!window.confirm('Are you sure you want to delete this spa booking?')) return;
 
     try {
-      const response = await fetch(`http://localhost:3001/api/waterspa-bookings/${id}`, {
+      const response = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/waterspa-bookings/${id}`, {
         method: 'DELETE',
       });
 
@@ -42,7 +42,7 @@ const SpaBookings = () => {
 
   const handleUpdate = async (booking) => {
     try {
-      const response = await fetch(`http://localhost:3001/api/waterspa-bookings/${booking.id}`, {
+      const response = await fetch(`https://lasersitacasita-backend-production.up.railway.app/api/waterspa-bookings/${booking.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
