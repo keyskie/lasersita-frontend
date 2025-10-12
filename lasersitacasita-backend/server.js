@@ -18,10 +18,11 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // MySQL Connection
 const db = mysql.createConnection({
-  host: 'localhost',
+  host: 'shinkansen.proxy.rlwy.net',
   user: 'root',
-  password: '12345', // Your MySQL password
-  database: 'Lasersitacasita'
+  password: 'pdNkmJemSeAXDwftGcApuoiaKHulMhod',
+  database: 'railway',
+  port: 40409
 });
 
 db.connect((err) => {
