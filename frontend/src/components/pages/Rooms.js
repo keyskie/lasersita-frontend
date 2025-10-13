@@ -9,12 +9,14 @@ function Rooms() {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
 
+  const BACKEND_URL = 'https://lasersitacasita-backend-production.up.railway.app';
+
   useEffect(() => {
     fetchRooms();
   }, []);
 
   const fetchRooms = () => {
-    fetch('https://lasersitacasita-backend-production.up.railway.app/api/rooms')
+    fetch(`${BACKEND_URL}/api/rooms`)
       .then(res => res.json())
       .then(data => {
         setRooms(data);
@@ -77,7 +79,10 @@ function Rooms() {
             }
           }
 
-          const firstImage = imagesArray.length > 0 ? imagesArray[0] : '/images/default-room.jpg';
+          // ✅ prepend backend URL if the image path is relative
+          const firstImage = imagesArray.length > 0
+            ? `${BACKEND_URL}/${imagesArray[0].replace(/^\//, '')}`
+            : '/images/default-room.jpg';
 
           return (
             <div key={room.id} className="room-card">
